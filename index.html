@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Свадьба Романа и Дарьи — 06.06.2026</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f9f6f2;
+      color: #444;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #f6e6e6, #e8f0f6);
+    }
+    header h1 {
+      font-size: 2.5em;
+      color: #444;
+    }
+    header h2 {
+      font-weight: 400;
+      color: #666;
+    }
+    section {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .card h3 {
+      margin-top: 0;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    input, select, textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1em;
+    }
+    button {
+      background: #e3c6c6;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #d6b5b5;
+    }
+    .qr {
+      text-align: center;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Роман ❤ Дарья</h1>
+    <h2>Приглашение на свадьбу — 06.06.2026</h2>
+  </header>
+
+  <section>
+    <div class="card">
+      <h3>Дорогие друзья и родные!</h3>
+      <p>В нашей жизни скоро состоится очень важное событие – наша свадьба! Мы приглашаем вас разделить с нами этот особенный день!</p>
+      <p><b>Дата:</b> 06.06.2026</p>
+      <p><b>Место:</b> ул. Печорская, д.8</p>
+      <p><b>Дресс-код:</b> пастельные тона</p>
+      <p>Программа:</p>
+      <ul>
+        <li>08:00 – сбор гостей, фотосессия, фуршет</li>
+        <li>17:00 – торжественная регистрация</li>
+        <li>18:00 – банкет</li>
+        <li>00:00 – завершение праздника</li>
+      </ul>
+      <p><i>Пожелания: приносите с собой радость и веселье в душе, а подарки – в конверте 🎁</i></p>
+    </div>
+
+    <div class="card">
+      <h3>Анкета гостя</h3>
+      <form id="wedding-form">
+        <input type="text" name="name" placeholder="Ваше имя и фамилия" required>
+        
+        <select name="attendance" required>
+          <option value="">Сможете ли вы присутствовать?</option>
+          <option value="Да">Да, конечно!</option>
+          <option value="Нет">К сожалению, нет</option>
+        </select>
+
+        <select name="drink">
+          <option value="">Предпочитаемый алкоголь</option>
+          <option value="Вино">Вино</option>
+          <option value="Шампанское">Шампанское</option>
+          <option value="Водка">Водка</option>
+          <option value="Без алкоголя">Не употребляю</option>
+        </select>
+
+        <select name="food">
+          <option value="">Предпочитаемое блюдо</option>
+          <option value="Мясо">Мясо</option>
+          <option value="Рыба">Рыба</option>
+          <option value="Вегетарианское">Вегетарианское</option>
+        </select>
+
+        <textarea name="wishes" rows="3" placeholder="Ваши пожелания"></textarea>
+        
+        <button type="submit">Отправить</button>
+      </form>
+    </div>
+
+    <div class="qr card">
+      <h3>QR-код приглашения</h3>
+      <canvas id="qrcode"></canvas>
+      <p>Сканируйте, чтобы открыть сайт 💌</p>
+    </div>
+  </section>
+
+  <!-- библиотека для QR -->
+  <script src="https://cdn.jsdelivr.net/npm/qrious/dist/qrious.min.js"></script>
+
+  <script>
+    // ===== Настройки Telegram =====
+    const TOKEN = "8383274956:AAFABMDw8X4L_kxCidumGlalayx9Of07trw";   // 
+    const CHAT_ID = "1046621509";      // 
+    const URL_API = `https://api.telegram.org/bot8383274956:AAFABMDw8X4L_kxCidumGlalayx9Of07trw/sendMessage`;
+
+    // Генерация QR-кода
+    new QRious({
+      element: document.getElementById('qrcode'),
+      size: 200,
+      value: "https://https://romashka-13pg.github.io/wedding-invite/"
+
+    // Обработка формы
+    document
+Свадьба Романа и Дарьи — 06.06.2026
+romashka-13pg.github.io
+
+
+getElementById('wedding-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+      let message = "<b>Новая анкета гостя 💌</b>\n";
+      message += `<b>Имя:</b> ${formData.get("name")}\n`;
+      message += `<b>Присутствие:</b> ${formData.get("attendance")}\n`;
+      message += `<b>Алкоголь:</b> ${formData.get("drink") || "—"}\n`;
+      message += `<b>Еда:</b> ${formData.get("food") || "—"}\n`;
+      message += `<b>Пожелания:</b> ${formData.get("wishes") || "—"}\n`;
+
+      fetch(URL_API, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "accept": "application/json"
+        },
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          parse_mode: "HTML",
+          text: message
+        })
+      })
+      .then(res => res.json())
+      .then(result => {
+        if (result.ok) {
+          alert("Спасибо! Ваша анкета отправлена 😊");
+          document.getElementById('wedding-form').reset();
+        } else {
+          alert("Ошибка: " + JSON.stringify(result));
+        }
+      })
+      .catch(err => {
+        console.error(err);
+        alert("Ошибка сети.");
+      });
+    });
+  </script>
+</body>
+</html>.
